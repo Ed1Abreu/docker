@@ -1,0 +1,19 @@
+{
+  "name": "docker-demo-app",
+  "version": "1.0.0",
+  "description": "Aplicação de demonstração para Docker",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": ["docker", "nodejs", "web"],
+  "author": "Seu Nome",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

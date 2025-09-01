@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐳 Docker Demo App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #4ade80;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .api-info {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .endpoint {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin: 0.5rem 0;
+            display: block;
+        }
+
+        .docker-info {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature h3 {
+            margin-bottom: 0.5rem;
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐳 Docker Demo App</h1>
+        <p class="subtitle">Sua primeira aplicação containerizada funcionando perfeitamente!</p>
+        
+        <div class="status-card">
+            <span class="status-indicator"></span>
+            <strong>Status:</strong> Online e funcionando
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>🚀 Express.js</h3>
+                <p>Servidor Node.js robusto e rápido</p>
+            </div>
+            <div class="feature">
+                <h3>📱 Responsivo</h3>
+                <p>Interface adaptável para todos os dispositivos</p>
+            </div>
+            <div class="feature">
+                <h3>🔧 Docker</h3>
+                <p>Containerizado e pronto para produção</p>
+            </div>
+        </div>
+
+        <div class="api-info">
+            <h3>🔌 Endpoints da API:</h3>
+            <span class="endpoint">GET /api/status</span>
+            <span class="endpoint">GET /health</span>
+        </div>
+
+        <div class="docker-info">
+            <p>✅ Aplicação containerizada com sucesso!</p>
+            <p>🐳 Imagem Docker construída e testada</p>
+            <p>🚀 Pronta para publicação no Docker Hub</p>
+        </div>
+    </div>
+
+    <script>
+        // Verificar status da API
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                console.log('API Status:', data);
+            })
+            .catch(error => {
+                console.log('Erro ao conectar com a API:', error);
+            });
+    </script>
+</body>
+</html>
